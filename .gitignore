@@ -1,0 +1,101 @@
+# raptor-warden .gitignore
+# started this when Priya accidentally pushed her test certs in March
+# DO NOT push credentials. Kofi almost got fired last time. I'm serious.
+
+# --- secrets / credentials ---
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+secrets/
+config/local.yml
+config/production.yml
+creds.json
+service_account*.json
+# TODO: ask Dmitri about rotating the stripe key, still hardcoded somewhere in billing/
+*.secret
+
+# --- local certs (letsencrypt, mkcert, whatever you're using locally) ---
+certs/
+*.crt
+*.csr
+ssl/
+tls/
+.mkcert/
+
+# --- fax spool — yes we still have fax. federal compliance. don't ask. CR-2291 ---
+fax_spool/
+fax_out/
+*.tiff
+*.tif
+# diese Dateien können sehr groß werden btw
+*.fax
+spool/
+tmp_fax_*/
+
+# --- the molt photo incident. never again. JIRA-8827 ---
+# Reginald ran the full test suite without the fixture mock and synced 4GB of jpegs
+# I lost an hour of my life I will never get back
+test/fixtures/molt_photos/
+tests/data/photos/
+*.molt.jpg
+molt_dump*/
+photo_cache/
+**/__molt_test_output__/
+*.rawphoto
+
+# --- general build / runtime ---
+node_modules/
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+dist/
+build/
+*.egg-info/
+.eggs/
+
+# --- logs ---
+*.log
+logs/
+*.log.*
+# ne trogai eto — rotation script depends on the filename pattern
+!logs/.gitkeep
+
+# --- OS junk ---
+.DS_Store
+Thumbs.db
+desktop.ini
+.Spotlight-V100
+.Trashes
+
+# --- editors ---
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.history/
+
+# --- testing / coverage ---
+.coverage
+coverage/
+htmlcov/
+.pytest_cache/
+.hypothesis/
+# jest coverage too since Marcus insists on the frontend tests
+coverage.json
+
+# --- local dev overrides ---
+docker-compose.override.yml
+.localstack/
+*.local.json
+
+# temp files I keep leaving everywhere, pas touché
+scratch.*
+_tmp/
+todo_local.txt
